@@ -62,3 +62,43 @@ frequencies in the pyfhd test beams).
 the cut down obs and params and `cut_down_vis_model.sav`.
   - **Shapes**: *2 polarizations, 192 frequencies, 1 time, 75 baselines, 75 
   baseline-times.*
+
+## std_1088285600
+
+This is a 2014 zenith pointed obsid. There are various calibration options on a
+subset of data with full frequency bandwidth. Full extraction script in 
+`extraction.pro`.
+
+### Inputs
+
+- `1088285600_cut_obs.sav`: The edited obs structure file. 
+  - **Shapes**: *5 tiles, 4 times, 384 frequencies, 2 polarizations,
+  15 baselines, 60 baseline-times.*
+- `1088285600_cut_params.sav`: The edited params structure file.
+  - **Shapes**: *5 tiles, 4 times, 15 baselines, 60 baseline-times.*
+- `1088285600_cut_vis_ptr_uncal.sav`: Both polarisations of the uncalibrated 
+visibilities.
+  - **Shapes**: *2 polarisations, 384 frequencies, 60 baseline-times*
+- `1088285600_cut_vis_model_ptr.sav`: Both polarisations of the model 
+visibilities made with WODEN.
+  - **Shapes**: *2 polarisations, 384 frequencies, 60 baseline-times*
+- `1088285600_cut_vis_weights.sav`: Visibility weights, all 1's except the autos.
+  - **Shapes**: *2 polarisations, 384 frequencies, 60 baseline-times*
+
+### Outputs
+
+- `1088285600_cal_200iter.sav`: The calibration structure for 200 iterations
+on a standard run, initialisations at 1.
+  - **Shapes**: *2 polarizations, 384 frequencies, 128 tiles with 123 flagged.*
+- `1088285600_cal_200iter_adaptive.sav`: The calibration structure for 200 iterations
+using adaptive gains, initialisations at 1.
+  - **Shapes**: *2 polarizations, 384 frequencies, 128 tiles with 123 flagged.*
+- `1088285600_cal_5iter_ave.sav`: The calibration structure for 5 iterations
+using time averaging, initialisations at 1.
+  - **Shapes**: *2 polarizations, 384 frequencies, 128 tiles with 123 flagged.*
+- `1088285600_cal_5iter_calweights.sav`: The calibration structure for 5 iterations
+using calibration weights, initialisations at 1.
+  - **Shapes**: *2 polarizations, 384 frequencies, 128 tiles with 123 flagged.*
+- `1088285600_cal_5iter_ave_calweights.sav`: The calibration structure for 5 
+iterations using calibration weights and time averaging, initialisations at 1.
+  - **Shapes**: *2 polarizations, 384 frequencies, 128 tiles with 123 flagged.*
